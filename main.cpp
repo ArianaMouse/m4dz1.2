@@ -27,11 +27,10 @@ BankAccount banking_storage() {
 }
 
 //Фунция изменения баланса.
-void balance_operations(BankAccount& bankAccount) {
-	std::cout << "Текущий баланс у счёта " << bankAccount.accountNumber << ": " << bankAccount.balance << std::endl;
+void balance_operations(BankAccount& bankAccount, int newBalance) {
+	bankAccount.balance = newBalance;
 
-	std::cout << "Введите новый баланс: ";
-	std::cin >> bankAccount.balance;
+	std::cout << "Новый баланс у счёта " << bankAccount.accountNumber << ": " << bankAccount.balance << std::endl;
 }
 
 //Фунция ввывода счёта.
@@ -81,6 +80,7 @@ int main() {
 		}
 		case 2: {
 			int searchNumber; //Поиск счёта.
+			int newBalance; //Новый баланс.
 
 			//Изменение баланса.
 
@@ -90,7 +90,13 @@ int main() {
 			int index = findByNumber(bankAccount, searchNumber);
 
 			if (index != -1) {
-				balance_operations(bankAccount[index]);
+
+				std::cout << "Текущий баланс у счёта " << bankAccount[index].accountNumber << ": " << bankAccount[index].balance << std::endl;
+
+				std::cout << "Введите новый баланс: ";
+				std::cin >> newBalance;
+
+				balance_operations(bankAccount[index], newBalance);
 			}
 			else {
 				std::cout << "Номер счёта '" << searchNumber << "' не найден!" << std::endl;
